@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Discover movies and TV series with CineScope.">
+
+  <title>CineScope | Movies & Web Series</title>
+
+  <link rel="preconnect" href="https://www.omdbapi.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./index.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <img src="./assets/film.png" alt="">
+      </span>
+      <span>Cine<span class="brand-highlight">Scope</span></span>
+    </a>
+
+    <form class="search-form" id="search-form" role="search">
+      <label class="sr-only" for="search-input">
+        Search movies and series
+      </label>
+
+      <input id="search-input" type="search" placeholder="Search movies and web series..." autocomplete="off" required>
+
+      <button type="submit" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+    </form>
+
+    <button class="sign-in" id="sign-in-button" type="button">
+      <i class="fas fa-user"></i>
+    </button>
+
+  </header>
+
+  <main>
+
+    <section class="results-section" id="results-section" aria-live="polite">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h1 id="results-title">Explore Movies</h1>
+          <p class="result-count" id="result-count">
+            Search for your favorite movies and series.
+          </p>
+        </div>
+
+        <label class="sort-control">
+          Sort by
+          <select id="sort-select" onchange="filterMovies(event)">
+            <option value="" disabled selected>Sort</option>
+            <option value="az">Alphabetical A–Z</option>
+            <option value="za">Alphabetical Z–A</option>
+            <option value="newest">Newest to oldest</option>
+            <option value="oldest">Oldest to newest</option>
+          </select>
+        </label>
+
+      </div>
+
+      <div class="movie-grid" id="search-results"></div>
+
+      <p class="empty-state" id="empty-state" hidden>
+        No titles found. Try another search.
+      </p>
+
+      <div class="pagination" id="pagination" hidden>
+
+        <button id="prev-page" type="button" disabled>
+          <i class="fas fa-chevron-left"></i>
+          Previous
+        </button>
+
+        <span id="page-info">Page 1 of 1</span>
+
+        <button id="next-page" type="button">
+          Next
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+      </div>
+
+    </section>
+
+    <div class="loading" id="loading" hidden>
+      <span class="spinner"></span>
+      <span>Finding something good to watch...</span>
+    </div>
+
+    <p class="error-message" id="error-message" role="alert" hidden></p>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 CineScope. Movie information provided by OMDb.</p>
+  </footer>
+
+  <dialog class="details-dialog" id="details-dialog">
+
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Close details">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div id="dialog-content"></div>
+
+  </dialog>
+
+</body>
+
+</html>
